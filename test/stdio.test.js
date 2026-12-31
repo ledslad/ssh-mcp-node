@@ -29,7 +29,7 @@ async function waitForClose(peer) {
 }
 
 test('MCP stdio ↔ Node SSH/SFTP loopback', { timeout: 30000 }, async t => {
-  const base = await fs.mkdtemp(path.join(os.tmpdir(), 'ssh stdio-'));
+  const base = await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()), 'ssh stdio-'));
   const local = path.join(base, '本地');
   const remote = path.join(base, 'remote');
   const keyRef = path.join(base, 'client');
