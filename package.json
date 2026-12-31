@@ -1,0 +1,25 @@
+{
+  "name": "ssh-mcp-node",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "bin": {
+    "ssh-mcp": "bin/ssh-mcp.js",
+    "ssh-mcp-node": "bin/ssh-mcp.js"
+  },
+  "scripts": {
+    "start": "node bin/ssh-mcp.js",
+    "test": "node --test test/stdio.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "smol-toml": "1.9.1",
+    "ssh2": "1.17.0",
+    "zod": "4.6.7"
+  },
+  "license": "MIT",
+  "description": "A standalone stdio MCP server for SSH commands, named sessions and bounded SFTP transfers."
+}

@@ -1,0 +1,38 @@
+# Example only. Keep the real configuration outside this repository.
+# 示例不可直接连接。请把实际配置保存在仓库外的私有目录。
+[defaults]
+defaultProfile = "lab"
+connectTimeoutMs = 10000
+commandTimeoutMs = 60000
+commandMaxOutputBytes = 1048576
+connectionIdleReapMs = 600000
+sessionMaxPerConnection = 5
+sessionIdleTimeoutMs = 600000
+sessionBackgroundMaxMs = 3600000
+transferTimeoutMs = 300000
+transferMaxBytes = 268435456
+# Optional: dedicated, pre-existing, private local directory for file transfers.
+# 可选：先创建仅自己可访问的独立本地传输目录，再启用文件传输。
+# transferRoot = "~/ssh-transfers"
+
+[[profiles]]
+name = "lab"
+aliases = ["dev"]
+host = "lab.example.invalid"
+port = 22
+user = "operator"
+# Replace with the complete OpenSSH SHA256 fingerprint verified out of band.
+# 必须通过独立可信渠道核实并填入完整的 OpenSSH SHA256 主机指纹。
+trustedHostKey = "SHA256:REPLACE_WITH_VERIFIED_HOST_FINGERPRINT"
+approvalPolicy = "ask-all"
+readOnly = true
+# Optional: an existing POSIX directory. Without this, SFTP is disabled.
+# 可选：已有的远端 POSIX 目录。不设置则禁用 SFTP。
+# remoteRoot = "/srv/exchange"
+
+# Omit auth and credential references to resolve OpenSSH identities.
+# To select one key without fallback, uncomment both settings below.
+# 省略认证字段时自动解析 OpenSSH 身份；指定私钥时请同时启用以下两项。
+# auth = "key"
+# keyRef = "~/.ssh/id_ed25519"
+# passphraseEnv = "LAB_KEY_PASSPHRASE"
